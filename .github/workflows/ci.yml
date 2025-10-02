@@ -1,0 +1,45 @@
+name: Build and Test
+
+# Runs when you push code to main branch
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  # Backend - Build and test the API
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build
+        run: dotnet build
+        working-directory: ./AuthApi
+
+  # Frontend - Build and test the React app
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./React-Auth-Web-App
+
+      - name: Run tests
+        run: npm run test:run
+        working-directory: ./React-Auth-Web-App
+
+      - name: Build
+        run: npm run build
+        working-directory: ./React-Auth-Web-App
